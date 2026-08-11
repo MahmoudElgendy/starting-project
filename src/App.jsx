@@ -17,8 +17,10 @@ function CoreConcept({ title, description, image }) {
 }
 
 function App() {
+  let tabContent = "Please click a buttion";
   function handleSelect(selectedButton) {
-    console.log(selectedButton );
+    console.log(selectedButton);
+    console.log(tabContent);
   }
   return (
     <div>
@@ -63,6 +65,7 @@ function App() {
             <TabButton onSelect={() => handleSelect("Props")}>Props </TabButton>
             <TabButton onSelect={() => handleSelect("State")}>State</TabButton>
           </menu>
+          {tabContent}
         </section>
       </main>
     </div>
