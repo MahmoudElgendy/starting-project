@@ -4,6 +4,7 @@ import ComponentsImage from "./assets/components.png";
 import { CORE_CONCEPTS } from "./data.js";
 import Header from "./components/Header/Header.jsx";
 import TabButton from "./components/TabButton.jsx";
+import { EXAMPLES } from "./data.js";
 
 // destructor instead of props
 // property names must match the object keys
@@ -17,11 +18,10 @@ function CoreConcept({ title, description, image }) {
   );
 }
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState("Please click a buttion"); // must be called at the top level of the componnet
+  const [selectedTopic, setSelectedTopic] = useState("components"); // must be called at the top level of the componnet
 
   function handleSelect(selectedButton) {
     setSelectedTopic(selectedButton);
-    console.log(tabContent);
   }
   return (
     <div>
@@ -59,14 +59,20 @@ function App() {
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButton onSelect={() => handleSelect("Components")}>
+            <TabButton onSelect={() => handleSelect("components")}>
               Components
             </TabButton>
-            <TabButton onSelect={() => handleSelect("JSX")}>JSX </TabButton>
-            <TabButton onSelect={() => handleSelect("Props")}>Props </TabButton>
-            <TabButton onSelect={() => handleSelect("State")}>State</TabButton>
+            <TabButton onSelect={() => handleSelect("jsx")}>JSX </TabButton>
+            <TabButton onSelect={() => handleSelect("props")}>Props </TabButton>
+            <TabButton onSelect={() => handleSelect("state")}>State</TabButton>
           </menu>
-          {selectedTopic}
+          <div id="tab-content">
+            <h3>{EXAMPLES[selectedTopic].title}</h3>
+            <p>{EXAMPLES[selectedTopic].description}</p>
+            <pre>
+              <code>{EXAMPLES[selectedTopic].code}</code>
+            </pre>
+          </div>
         </section>
       </main>
     </div>
