@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ReactImage from "./assets/react-core-concepts.png";
 import ComponentsImage from "./assets/components.png";
 import { CORE_CONCEPTS } from "./data.js";
@@ -15,11 +16,11 @@ function CoreConcept({ title, description, image }) {
     </li>
   );
 }
-
 function App() {
-  let tabContent = "Please click a buttion";
+  const [selectedTopic, setSelectedTopic] = useState("Please click a buttion"); // must be called at the top level of the componnet
+
   function handleSelect(selectedButton) {
-    console.log(selectedButton);
+    setSelectedTopic(selectedButton);
     console.log(tabContent);
   }
   return (
@@ -65,7 +66,7 @@ function App() {
             <TabButton onSelect={() => handleSelect("Props")}>Props </TabButton>
             <TabButton onSelect={() => handleSelect("State")}>State</TabButton>
           </menu>
-          {tabContent}
+          {selectedTopic}
         </section>
       </main>
     </div>
